@@ -15,3 +15,7 @@ rsconnect/
 
 # MIQE Guidelines Reference
 MIQE_GUIDELINES_SUMMARY.md
+
+# Deploy artifacts (shinyapps/rsconnect)
+.shinyconnect-install.R
+.DS_Store

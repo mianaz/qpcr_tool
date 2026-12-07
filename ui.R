@@ -13,13 +13,30 @@ shinyUI(fluidPage(
     
     # Language selector in navbar
     windowTitle = "qPCR Analysis",
-  header = div(
-    style = "position: absolute; top: 10px; right: 20px; z-index: 1000;",
-    selectInput("language", 
-                label = NULL,
-                choices = list("English" = "en", "中文" = "zh"),
-                selected = "en",
-                width = "120px")
+  header = tagList(
+    tags$head(
+      tags$link(rel="preconnect", href="https://fonts.googleapis.com"),
+      tags$link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=""),
+      tags$link(href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap", rel="stylesheet"),
+      tags$link(rel="stylesheet", href="https://apps.bioinfospace.com/shared/bioinfospace-brutalism.css")
+    ),
+    # Desktop: pinned top-right over the navbar. Phones: drops below the navbar
+    # so it no longer covers the title (.lang-switch rules below).
+    tags$style(HTML("
+      .lang-switch { position: absolute; top: 10px; right: 20px; z-index: 1000; }
+      .lang-switch .form-group { margin-bottom: 0; }
+      @media (max-width: 767px) {
+        .lang-switch { position: static; display: flex; justify-content: flex-end; padding: 8px 0; }
+      }
+    ")),
+    div(
+      class = "lang-switch",
+      selectInput("language",
+                  label = NULL,
+                  choices = list("English" = "en", "中文" = "zh"),
+                  selected = "en",
+                  width = "120px")
+    )
   ),
   
   # Analysis Tab
